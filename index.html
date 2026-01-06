@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>កម្ពុជាទេសចរណ៍ | ការកក់ទេសចរណ៍ជាលើកដំបូងរបស់អ្នក</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Bayon&family=Moul&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Swiper JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <style>
+        :root {
+            --primary-gold: #d4af37;
+            --primary-blue: #032c56;
+            --primary-green: #1a5d1a;
+            --secondary-gold: #f4c430;
+            --accent-red: #b22222;
+        }
+        
+        body {
+            font-family: 'Kantumruy Pro', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .font-bayon {
+            font-family: 'Bayon', sans-serif;
+        }
+        
+        .font-moul {
+            font-family: 'Moul', cursive;
+        }
+        
+        .bg-primary-gold {
+            background-color: var(--primary-gold);
+        }
+        
+        .text-primary-gold {
+            color: var(--primary-gold);
+        }
+        
+        .bg-primary-blue {
+            background-color: var(--primary-blue);
+        }
+        
+        .text-primary-blue {
+            color: var(--primary-blue);
+        }
+        
+        .bg-primary-green {
+            background-color: var(--primary-green);
+        }
+        
+        .hover-gold:hover {
+            color: var(--primary-gold);
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-green) 100%);
+        }
+        
+        .gradient-gold {
+            background: linear-gradient(135deg, var(--primary-gold) 0%, var(--secondary-gold) 100%);
+        }
+        
+        .shadow-strong {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .shadow-strong-hover:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            z-index: 1001;
+            transition: right 0.3s ease;
+        }
+        
+        .cart-sidebar.open {
+            right: 0;
+        }
+        
+        .cart-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+        
+        .cart-overlay.open {
+            display: block;
+        }
+        
+        .package-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent-red);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .price-tag {
+            background: var(--primary-gold);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .hero-slider .swiper-slide {
+            height: 80vh;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+        }
+        
+        .booking-form-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+        }
+        
+        .booking-step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .booking-step.active {
+            background: var(--primary-gold);
+        }
+        
+        .booking-step.inactive {
+            background: #ccc;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .testimonial-card:before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 30px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid white;
+        }
+        
+        .rating-stars {
+            color: var(--primary-gold);
+        }
+        
+        .trip-detail-modal .detail-header {
+            background: linear-gradient(rgba(3, 44, 86, 0.9), rgba(3, 44, 86, 0.7)), url('https://images.unsplash.com/photo-1552465011-b4e30bf7349d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            border-radius: 10px 10px 0 0;
+            padding: 30px;
+        }
+        
+        .cart-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .quantity-btn {
+            background: #f5f5f5;
+            border: none;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+        }
+        
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            border: none;
+            height: 40px;
+        }
+        
+        .checkout-btn {
+            background: linear-gradient(135deg, var(--primary-green) 0%, #2e8b57 100%);
+            color: white;
+            font-weight: bold;
+            padding: 15px;
+            border-radius: 10px;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .checkout-btn:hover {
+            background: linear-gradient(135deg, #1a5d1a 0%, #267347 100%);
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <!-- Top Announcement Bar -->
+    <div class="bg-primary-blue text-white py-2 text-center">
+        <div class="container mx-auto px-4">
+            <p class="text-sm"><i class="fas fa-gift mr-2"></i>ការកក់មុនថ្ងៃទី 30 ខែមេសា ទទួលបានការបញ្ចុះតម្លៃ 20% <span class="font-bold ml-2 animate-pulse-slow">លក់ដាច់ហើយ!</span></p>
+        </div>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-primary-blue rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-torii-gate text-2xl text-primary-gold"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bayon text-2xl text-primary-blue">កម្ពុជា<span class="text-primary-gold">ទេសចរណ៍</span></h1>
+                        <p class="text-xs text-gray-500">ដំណើរកម្សាន្តប្រវត្តិសាស្ត្រដ៏ពិសេស</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="text-primary-blue font-medium hover-gold transition duration-300">ទំព័រដើម</a>
+                    <a href="#packages" class="text-primary-blue font-medium hover-gold transition duration-300">កញ្ចប់ទេសចរណ៍</a>
+                    <a href="#destinations" class="text-primary-blue font-medium hover-gold transition duration-300">ទីតំាង</a>
+                    <a href="#activities" class="text-primary-blue font-medium hover-gold transition duration-300">សកម្មភាព</a>
+                    <a href="#about" class="text-primary-blue font-medium hover-gold transition duration-300">អំពីយើង</a>
+                    <a href="#contact" class="text-primary-blue font-medium hover-gold transition duration-300">ទំនាក់ទំនង</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center space-x-4">
+                    <!-- Search -->
+                    <div class="hidden md:block relative">
+                        <input type="text" placeholder="ស្វែងរកទីតំាង..." class="pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:border-primary-gold w-64">
+                        <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                    </div>
+                    
+                    <!-- User Account -->
+                    <button id="user-menu" class="hidden md:flex items-center space-x-2 bg-gray-100 hover:bg-gray-200 py-2 px-4 rounded-full transition duration-300">
+                        <i class="fas fa-user-circle text-xl text-primary-blue"></i>
+                        <span class="text-primary-blue font-medium">គណនី</span>
+                    </button>
+                    
+                    <!-- Cart -->
+                    <button id="cart-toggle" class="relative">
+                        <i class="fas fa-shopping-cart text-2xl text-primary-blue hover:text-primary-gold transition duration-300"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-accent-red text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-button" class="lg:hidden text-primary-blue">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="lg:hidden hidden py-4 border-t">
+                <div class="flex flex-col space-y-4">
+                    <a href="#home" class="text-primary-blue font-medium hover-gold transition duration-300">ទំព័រដើម</a>
+                    <a href="#packages" class="text-primary-blue font-medium hover-gold transition duration-300">កញ្ចប់ទេសចរណ៍</a>
+                    <a href="#destinations" class="text-primary-blue font-medium hover-gold transition duration-300">ទីតំាង</a>
+                    <a href="#activities" class="text-primary-blue font-medium hover-gold transition duration-300">សកម្មភាព</a>
+                    <a href="#about" class="text-primary-blue font-medium hover-gold transition duration-300">អំពីយើង</a>
+                    <a href="#contact" class="text-primary-blue font-medium hover-gold transition duration-300">ទំនាក់ទំនង</a>
+                    <div class="pt-4 border-t">
+                        <button class="flex items-center space-x-2">
+                            <i class="fas fa-user-circle text-xl text-primary-blue"></i>
+                            <span class="text-primary-blue font-medium">ចូលក្នុងគណនី</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" class="cart-overlay"></div>
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="p-6 h-full flex flex-col">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-primary-blue">រទេះទិញទំនិញ</h3>
+                <button id="cart-close" class="text-gray-500 hover:text-red-500">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            
+            <div id="cart-items" class="flex-1 overflow-y-auto mb-4">
+                <!-- Cart items will be dynamically added here -->
+                <div class="text-center py-10 text-gray-500">
+                    <i class="fas fa-shopping-cart text-4xl mb-4"></i>
+                    <p>រទេះទទេ</p>
+                    <p class="text-sm">សូមបន្ថែមកញ្ចប់ទេសចរណ៍ពីទំព័រដើម</p>
+                </div>
+            </div>
+            
+            <div class="border-t pt-4">
+                <div class="flex justify-between mb-2">
+                    <span class="font-medium">សរុប</span>
+                    <span id="cart-total" class="font-bold text-primary-blue text-xl">$0.00</span>
+                </div>
+                <p class="text-sm text-gray-500 mb-4">មិនរាប់បញ្ចូលថ្លៃដឹកជញ្ជូន និងពន្ធ</p>
+                <button id="checkout-btn" class="checkout-btn mb-3">
+                    <i class="fas fa-lock mr-2"></i>បន្តទៅការទូទាត់
+                </button>
+                <button id="continue-shopping" class="w-full border border-primary-blue text-primary-blue font-medium py-3 rounded-lg hover:bg-primary-blue hover:text-white transition duration-300">
+                    បន្តដេញថ្លៃ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section with Slider -->
+    <section id="home" class="relative">
+        <div class="hero-slider swiper">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://media.tacdn.com/media/attractions-splice-spp-360x240/0e/7f/cc/e2.jpg');">
+                    <div class="container mx-auto px-4">
+                        <div class="max-w-2xl" data-aos="fade-right">
+                            <h1 class="font-bayon text-4xl md:text-5xl lg:text-6xl text-white mb-6">សូមស្វាគមន៍មកកាន់កម្ពុជា</h1>
+                            <p class="text-xl text-white mb-8">ស្វែងរកបទពិសោធន៍ដ៏ពិសេសនៅក្នុងប្រទេសមួយដែលពោរពេញដោយប្រវត្តិសាស្ត្រដ៏យូរលង់ វប្បធម៌រស់រវើក និងភាពស្រស់ស្អាតធម្មជាតិ។</p>
+                            <div class="flex space-x-4">
+                                <a href="#packages" class="gradient-gold text-white font-bold py-3 px-8 rounded-lg hover:shadow-lg transition duration-300">កំពុងលក់</a>
+                                <a href="#destinations" class="bg-white text-primary-blue font-bold py-3 px-8 rounded-lg hover:bg-gray-100 transition duration-300">ស្វែងយល់បន្ថែម</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 2 -->
+                <div class="swiper-slide" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://thebettercambodia.com/wp-content/uploads/2024/07/Experiencing-the-Magical-Equinox-Sunrise-at-Angkor-Wat-A-Must-See-in-Cambodia-2023.jpg');">
+                    <div class="container mx-auto px-4">
+                        <div class="max-w-2xl" data-aos="fade-right">
+                            <h2 class="font-bayon text-4xl md:text-5xl lg:text-6xl text-white mb-6">ទស្សនាប្រាសាទអង្គរវត្ត</h2>
+                            <p class="text-xl text-white mb-8">ស្វែងយល់អំពីស្ថាបត្យកម្មខ្មែរបុរាណដ៏អស្ចារ្យ និងប្រវត្តិសាស្ត្រដ៏សំបូរបែបនៃអាណាចក្រខ្មែរ។</p>
+                            <a href="#packages" class="gradient-gold text-white font-bold py-3 px-8 rounded-lg hover:shadow-lg transition duration-300">ការកក់ឥឡូវនេះ</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 3 -->
+                <div class="swiper-slide" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://t4.ftcdn.net/jpg/02/81/01/37/360_F_281013743_4q1NxreBeyHTe8nWrGVBBnlhRyJ8gNGb.jpg');">
+                    <div class="container mx-auto px-4">
+                        <div class="max-w-2xl" data-aos="fade-right">
+                            <h2 class="font-bayon text-4xl md:text-5xl lg:text-6xl text-white mb-6">ឆ្នេរខ្សាច់សនៅព្រះសីហនុ</h2>
+                            <p class="text-xl text-white mb-8">សម្រាកលំហែរកាយនៅលើឆ្នេរខ្សាច់សស្អាតៗ និងស្វែងរកជីវិតសមុទ្រដ៏សម្បូរបែប។</p>
+                            <a href="#packages" class="gradient-gold text-white font-bold py-3 px-8 rounded-lg hover:shadow-lg transition duration-300">ការកក់ឥឡូវនេះ</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next text-white"></div>
+            <div class="swiper-button-prev text-white"></div>
+        </div>
+        
+        <!-- Booking Widget -->
+        <div class="container mx-auto px-4 -mt-10 relative z-10">
+            <div class="booking-form-card shadow-strong p-6" data-aos="fade-up">
+                <h3 class="text-2xl font-bold text-primary-blue mb-6">កំពុងស្វែងរកការកក់ទេសចរណ៍?</h3>
+                
+                <div class="flex mb-6">
+                    <div class="flex-1 text-center">
+                        <div class="booking-step active">1</div>
+                        <p class="text-sm mt-2 font-medium">ជ្រើសរើសកញ្ចប់</p>
+                    </div>
+                    <div class="flex-1 text-center">
+                        <div class="booking-step inactive">2</div>
+                        <p class="text-sm mt-2 font-medium">ការកក់</p>
+                    </div>
+                    <div class="flex-1 text-center">
+                        <div class="booking-step inactive">3</div>
+                        <p class="text-sm mt-2 font-medium">ទូទាត់</p>
+                    </div>
+                    <div class="flex-1 text-center">
+                        <div class="booking-step inactive">4</div>
+                        <p class="text-sm mt-2 font-medium">បញ្ជាក់</p>
+                    </div>
+                </div>
+                
+                <form id="search-form" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">ទីតំាង</label>
+                        <select class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-primary-gold">
+                            <option value="">ជ្រើសរើសទីតំាង</option>
+                            <option value="siemreap">សៀមរាប</option>
+                            <option value="phnompenh">ភ្នំពេញ</option>
+                            <option value="sihanoukville">ព្រះសីហនុ</option>
+                            <option value="kampot">កំពត</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">ថ្ងៃចាប់ផ្ដើម</label>
+                        <input type="date" class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-primary-gold">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">ថ្ងៃបញ្ចប់</label>
+                        <input type="date" class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-primary-gold">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">ភ្ញៀវ</label>
+                        <select class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-primary-gold">
+                            <option value="1">1 ភ្ញៀវ</option>
+                            <option value="2">2 ភ្ញៀវ</option>
+                            <option value="3">3 ភ្ញៀវ</option>
+                            <option value="4">4 ភ្ញៀវ</option>
+                            <option value="5+">5+ ភ្ញៀវ</option>
+                        </select>
+                    </div>
+                    
+                    <div class="flex items-end">
+                        <button type="submit" class="gradient-gold text-white font-bold py-3 px-6 rounded-lg w-full hover:shadow-lg transition duration-300">
+                            <i class="fas fa-search mr-2"></i>ស្វែងរក
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="font-bayon text-3xl md:text-4xl text-primary-blue mb-4">កញ្ចប់ទេសចរណ៍ពេញនិយម</h2>
+                <div class="w-24 h-1 bg-primary-gold mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">ជ្រើសរើសកញ្ចប់ទេសចរណ៍ដែលសមស្រប់សម្រាប់អ្នក។ ទាំងអស់មានការធានាតម្លៃល្អបំផុត!</p>
+            </div>
+            
+            <!-- Package Filters -->
+            <div class="flex flex-wrap justify-center gap-2 mb-10" data-aos="fade-up">
+                <button class="filter-btn active bg-primary-blue text-white px-4 py-2 rounded-lg">ទាំងអស់</button>
+                <button class="filter-btn bg-white text-primary-blue border border-primary-blue px-4 py-2 rounded-lg hover:bg-primary-blue hover:text-white transition duration-300">សៀមរាប</button>
+                <button class="filter-btn bg-white text-primary-blue border border-primary-blue px-4 py-2 rounded-lg hover:bg-primary-blue hover:text-white transition duration-300">ភ្នំពេញ</button>
+                <button class="filter-btn bg-white text-primary-blue border border-primary-blue px-4 py-2 rounded-lg hover:bg-primary-blue hover:text-white transition duration-300">ព្រះសីហនុ</button>
+                <button class="filter-btn bg-white text-primary-blue border border-primary-blue px-4 py-2 rounded-lg hover:bg-primary-blue hover:text-white transition duration-300">កំពត/កែប</button>
+                <button class="filter-btn bg-white text-primary-blue border border-primary-blue px-4 py-2 rounded-lg hover:bg-primary-blue hover:text-white transition duration-300">កញ្ចប់ពិសេស</button>
+            </div>
+            
+            <!-- Packages Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Package 1 -->
+                <div class="package-card bg-white rounded-lg shadow-strong overflow-hidden hover:shadow-strong-hover transition duration-300" data-aos="fade-up" data-package-category="siemreap">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Angkor Wat Package" class="w-full h-56 object-cover">
+                        <div class="package-badge">ពេញនិយម</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-primary-blue mb-1">ប្រាសាទអង្គរវត្ត ៣ថ្ងៃ២យប់</h3>
+                                <div class="flex items-center text-sm text-gray-500">
+                                    <i class="fas fa-map-marker-alt mr-1"></i>
+                                    <span>សៀមរាប, កម្ពុជា</span>
+                                </div>
+                            </div>
+                            <!-- <div class="price-tag">កញ្ចប់ទេសចរណ៍ពេញនិយម</div> -->
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">ទស្សនាប្រាសាទអង្គរវត្ត បាយ័ន តាព្រហ្ម និងប្រាសាទដទៃទៀត។ រួមបញ្ចូលទាំងសណ្ឋាគារ ៥ផ្កាយ អាហារ និងមគ្គុទេសក៍ជំនាញ។</p>
+                        
+                        <div class="flex justify-between text-sm text-gray-500 mb-6">
+                            <div class="flex items-center">
+                                <i class="fas fa-clock mr-2"></i>
+                                <span>៣ថ្ងៃ ២យប់</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-user-friends mr-2"></i>
+                                <span>មានសម្រាប់ ២-១០ នាក់</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between">
+                            <button class="view-detail-btn bg-white border border-primary-blue text-primary-blue font-medium py-2 px-6 rounded-lg hover:bg-primary-blue hover:text-white transition duration-300" data-package-id="1">
+                                ព័ត៌មានលម្អិត
+                            </button>
+                            <button class="add-to-cart-btn gradient-gold text-white font-medium py-2 px-6 rounded-lg hover:shadow-lg transition duration-300" data-package-id="1" data-package-name="ប្រាសាទអង្គរវត្ត ៣ថ្ងៃ២យប់" data-package-price="299">
+                                <i class="fas fa-cart-plus mr-2"></i>បន្ថែម
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Package 2 -->
+                <div class="package-card bg-white rounded-lg shadow-strong overflow-hidden hover:shadow-strong-hover transition duration-300" data-aos="fade-up" data-package-category="phnompenh">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Phnom Penh Package" class="w-full h-56 object-cover">
+                        <div class="package-badge">ពេញនិយម</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-primary-blue mb-1">ទេសចរណ៍ភ្នំពេញ ២ថ្ងៃ១យប់</h3>
+                                <div class="flex items-center text-sm text-gray-500">
+                                    <i class="fas fa-map-marker-alt mr-1"></i>
+                                    <span>ភ្នំពេញ, កម្ពុជា</span>
+                                </div>
+                            </div>
+                            <!-- <div class="price-tag">$189</div> -->
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">ទស្សនាវាលពិឃាតទួលស្លែង ព្រះបរមរាជវាំង សារមន្ទីរជាតិ និងទទួលទានអាហារខ្មែរបែបបុរាណ។</p>
+                        
+                        <div class="flex justify-between text-sm text-gray-500 mb-6">
+                            <div class="flex items-center">
+                                <i class="fas fa-clock mr-2"></i>
+                                <span>២ថ្ងៃ ១យប់</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-user-friends mr-2"></i>
+                                <span>មានសម្រាប់ ១-៨ នាក់</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between">
+                            <button class="view-detail-btn bg-white border border-primary-blue text-primary-blue font-medium py-2 px-6 rounded-lg hover:bg-primary-blue hover:text-white transition duration-300" data-package-id="2">
+                                ព័ត៌មានលម្អិត
+                            </button>
+                            <button class="add-to-cart-btn gradient-gold text-white font-medium py-2 px-6 rounded-lg hover:shadow-lg transition duration-300" data-package-id="2" data-package-name="ទេសចរណ៍ភ្នំពេញ ២ថ្ងៃ១យប់" data-package-price="189">
+                                <i class="fas fa-cart-plus mr-2"></i>បន្ថែម
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Package 3 -->
+                <div class="package-card bg-white rounded-lg shadow-strong overflow-hidden hover:shadow-strong-hover transition duration-300" data-aos="fade-up" data-package-category="sihanoukville">
+                    <div class="relative">
+                        <img src="https://www.oknha.news/wp-content/uploads/2022/08/94242768.jpg" alt="Beach Package" class="w-full h-56 object-cover">
+                        <div class="package-badge">ពេញនិយម</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-primary-blue mb-1">សមុទ្រព្រះសីហនុ ៤ថ្ងៃ៣យប់</h3>
+                                <div class="flex items-center text-sm text-gray-500">
+                                    <i class="fas fa-map-marker-alt mr-1"></i>
+                                    <span>ព្រះសីហនុ, កម្ពុជា</span>
+                                </div>
+                            </div>
+                            <!-- <div class="price-tag">$449</div> -->
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">សម្រាកលំហែរកាយនៅឆ្នេរខ្សាច់ស លេងកោះរ៉ុង កោះរុង និងស៊ីអាហារសមុទ្រស្រស់ៗ។</p>
+                        
+                        <div class="flex justify-between text-sm text-gray-500 mb-6">
+                            <div class="flex items-center">
+                                <i class="fas fa-clock mr-2"></i>
+                                <span>៤ថ្ងៃ ៣យប់</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-user-friends mr-2"></i>
+                                <span>មានសម្រាប់ ២-៦ នាក់</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between">
+                            <button class="view-detail-btn bg-white border border-primary-blue text-primary-blue font-medium py-2 px-6 rounded-lg hover:bg-primary-blue hover:text-white transition duration-300" data-package-id="3">
+                                ព័ត៌មានលម្អិត
+                            </button>
+                            <button class="add-to-cart-btn gradient-gold text-white font-medium py-2 px-6 rounded-lg hover:shadow-lg transition duration-300" data-package-id="3" data-package-name="សមុទ្រព្រះសីហនុ ៤ថ្ងៃ៣យប់" data-package-price="449">
+                                <i class="fas fa-cart-plus mr-2"></i>បន្ថែម
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12" data-aos="fade-up">
+                <a href="#destinations" class="inline-flex items-center text-primary-blue font-bold hover:text-primary-gold transition duration-300">
+                    <span>មើលកញ្ចប់ទាំងអស់</span>
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="font-bayon text-3xl md:text-4xl text-primary-blue mb-4">ទីតំាងទេសចរណ៍ពេញនិយម</h2>
+                <div class="w-24 h-1 bg-primary-gold mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">ស្វែងរកទីតំាងទេសចរណ៍ដ៏ស្រស់ស្អាតនៅទូទាំងប្រទេសកម្ពុជា</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Destination 1 -->
+                <div class="destination-card relative rounded-lg overflow-hidden shadow-strong hover:shadow-strong-hover transition duration-300 group" data-aos="fade-up">
+                    <img src="https://www.characrosstheworld.com/wp-content/uploads/2024/02/IMG_2870-scaled.jpg" alt="Angkor Wat" class="w-full h-64 object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent flex items-end p-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">សៀមរាប</h3>
+                            <p class="text-white mb-4">ប្រាសាទអង្គរវត្ត និងប្រាសាទបុរាណដទៃទៀត</p>
+                            <button class="destination-detail-btn bg-white text-primary-blue font-medium py-2 px-6 rounded-lg hover:bg-gray-100 transition duration-300" data-destination-id="1">
+                                មើលបន្ថែម
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Destination 2 -->
+                <div class="destination-card relative rounded-lg overflow-hidden shadow-strong hover:shadow-strong-hover transition duration-300 group" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Phnom Penh" class="w-full h-64 object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent flex items-end p-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">ភ្នំពេញ</h3>
+                            <p class="text-white mb-4">រដ្ឋធានីប្រវត្តិសាស្ត្រ និងជីវិតរាត្រីក្លៀវក្លា</p>
+                            <button class="destination-detail-btn bg-white text-primary-blue font-medium py-2 px-6 rounded-lg hover:bg-gray-100 transition duration-300" data-destination-id="2">
+                                មើលបន្ថែម
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Destination 3 -->
+                <div class="destination-card relative rounded-lg overflow-hidden shadow-strong hover:shadow-strong-hover transition duration-300 group" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://t4.ftcdn.net/jpg/02/81/01/37/360_F_281013743_4q1NxreBeyHTe8nWrGVBBnlhRyJ8gNGb.jpg" alt="Sihanoukville" class="w-full h-64 object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent flex items-end p-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">ព្រះសីហនុ</h3>
+                            <p class="text-white mb-4">ឆ្នេរខ្សាច់សស្អាតៗ និងកោះតូចៗដ៏ស្រស់ស្អាត</p>
+                            <button class="destination-detail-btn bg-white text-primary-blue font-medium py-2 px-6 rounded-lg hover:bg-gray-100 transition duration-300" data-destination-id="3">
+                                មើលបន្ថែម
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Destination 4 -->
+                <div class="destination-card relative rounded-lg overflow-hidden shadow-strong hover:shadow-strong-hover transition duration-300 group" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://thebettercambodia.com/wp-content/uploads/2024/12/Kampot-City.webp" alt="Kampot" class="w-full h-64 object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent flex items-end p-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">កំពត និង កែប</h3>
+                            <p class="text-white mb-4">ទីសម្រាកលំហែដ៏ស្ងប់ស្ងាត់ និងម្រេចពណ៌សល្បីឈ្មោះ</p>
+                            <button class="destination-detail-btn bg-white text-primary-blue font-medium py-2 px-6 rounded-lg hover:bg-gray-100 transition duration-300" data-destination-id="4">
+                                មើលបន្ថែម
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section id="activities" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="font-bayon text-3xl md:text-4xl text-primary-blue mb-4">សកម្មភាព និងបទពិសោធន៍</h2>
+                <div class="w-24 h-1 bg-primary-gold mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">ស្វែងរកសកម្មភាពដ៏គួរឱ្យរំភើបនៅក្នុងដំណើរកម្សាន្តរបស់អ្នកនៅកម្ពុជា</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Activity 1 -->
+                <div class="activity-card bg-white rounded-lg shadow-strong overflow-hidden" data-aos="fade-up">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi-YLJnODAyFr030EDqZxb0KiAeMPUQl5-b5J6ZS5BXs7ligw-m6zUSd6TZCdmrBbtDa2LoX-PhrODgsvuoiaYIpP7yNob3Xql6nfszvZQ3yWiRJrWw5eXFDYfUvO7dMBFWmjQEgCiPCps/s1600/FB_IMG_1528888989005.jpg" alt="Temple Tour" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary-blue mb-3">ទស្សនាប្រាសាទបុរាណ</h3>
+                        <p class="text-gray-600 mb-4">ទស្សនាប្រាសាទអង្គរវត្ត និងប្រាសាទបុរាណផ្សេងៗដែលមានស្ថាបត្យកម្មដ៏អស្ចារ្យ។</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary-gold font-bold">ឥតគិតថ្លៃ</span>
+                            <button class="text-primary-blue font-medium hover:text-primary-gold transition duration-300">
+                                កក់ឥឡូវនេះ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Activity 2 -->
+                <div class="activity-card bg-white rounded-lg shadow-strong overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://cambodiapropertyreport.com//storage/posts/October2019/13.png" alt="Beach Relaxation" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary-blue mb-3">សម្រាកនៅឆ្នេរខ្សាច់ស</h3>
+                        <p class="text-gray-600 mb-4">សម្រាកលំហែកាយនៅលើឆ្នេរខ្សាច់សស្អាតៗ លេងកីឡាទឹក និងទស្សនាជីវិតសមុទ្រ។</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary-gold font-bold">ឥតគិតថ្លៃ</span>
+                            <button class="text-primary-blue font-medium hover:text-primary-gold transition duration-300">
+                                កក់ឥឡូវនេះ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Activity 3 -->
+                <div class="activity-card bg-white rounded-lg shadow-strong overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://asset.cambodia.gov.kh/tourism/2023/11/Tiks-Kroeung-Battambang-1024x684.webp" alt="Food Tour" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary-blue mb-3">ទស្សនារសជាតិម្ហូបខ្មែរ</h3>
+                        <p class="text-gray-600 mb-4">ស្វែងរករសជាតិពិសេសនៃម្ហូបខ្មែរដូចជា អាម៉ុក ឡុកឡាក់ នំបញ្ចុក និងភេសជ្ជៈប្រពៃណី។</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary-gold font-bold">ឥតគិតថ្លៃ</span>
+                            <button class="text-primary-blue font-medium hover:text-primary-gold transition duration-300">
+                                កក់ឥឡូវនេះ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 gradient-bg">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="font-bayon text-3xl md:text-4xl text-white mb-4">ការវាយតម្លៃពីភ្ញៀវទេសចរ</h2>
+                <div class="w-24 h-1 bg-primary-gold mx-auto mb-6"></div>
+                <p class="text-lg text-gray-200 max-w-2xl mx-auto">ស្តាប់ពីបទពិសោធន៍ពិតប្រាកដរបស់ភ្ញៀវទេសចរដែលបានធ្វើដំណើរជាមួយយើង</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card p-6" data-aos="fade-up">
+                    <div class="flex items-center mb-4">
+                        <img src="https://imbrokenportfolio.vercel.app/image1.png" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">ឃាង ម៉េងហេង</h4>
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"ការធ្វើដំណើរទៅសៀមរាបជាមួយកម្ពុជាទេសចរណ៍គឺជាបទពិសោធន៍ដ៏អស្ចារ្យបំផុតរបស់ខ្ញុំ! មគ្គុទេសក៍ជំនាញ ការរៀបចំល្អ និងសេវាកម្មដ៏ល្អឥតខ្ចោះ។"</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card p-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-4">
+                        <img src="	http://127.0.0.1:5501/Image/me.png" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">ស៊ាង លាងស៊ីម</h4>
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"បទពិសោធន៍នៅឆ្នេរខ្សាច់សព្រះសីហនុគឺពិតជាអស្ចារ្យ។ កោះរុងគឺស្រស់ស្អាតជាទីបំផុត។ សូមអរគុណកម្ពុជាទេសចរណ៍សម្រាប់ការរៀបចំដ៏ល្អឥតខ្ចោះ!"</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card p-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-4">
+                        <img src="https://portfolio-one-rouge-dwtalrj7i6.vercel.app/image//cv-removebg-preview.png" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">ខុង គឹមតុង</h4>
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"កញ្ចប់ទេសចរណ៍ទៅភ្នំពេញនិងសៀមរាបគឺពិតជាល្អឥតខ្ចោះ។ តម្លៃសមរម្យ សេវាកម្មល្អ និងកម្មវិធីទស្សនាគួរឱ្យចាប់អារម្មណ៍។ ខ្ញុំនឹងត្រលប់មកវិញជាមិនខាន!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary-blue text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-torii-gate text-2xl text-primary-gold"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bayon text-2xl">កម្ពុជា<span class="text-primary-gold">ទេសចរណ៍</span></h3>
+                            <p class="text-sm text-gray-300">ដំណើរកម្សាន្តប្រវត្តិសាស្ត្រដ៏ពិសេស</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">យើងជាក្រុមហ៊ុនទេសចរណ៍ជាន់ខ្ពស់នៅកម្ពុជា ដែលផ្តល់សេវាកម្មទេសចរណ៍ដ៏ល្អឥតខ្ចោះ និងបទពិសោធន៍ដ៏ពិសេសសម្រាប់ភ្ញៀវទេសចរ។</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-gold transition duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-gold transition duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-gold transition duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-gold transition duration-300">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-xl font-bold mb-6">តំណភ្ជាប់រហ័ស</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-300 hover:text-primary-gold transition duration-300">ទំព័រដើម</a></li>
+                        <li><a href="#packages" class="text-gray-300 hover:text-primary-gold transition duration-300">កញ្ចប់ទេសចរណ៍</a></li>
+                        <li><a href="#destinations" class="text-gray-300 hover:text-primary-gold transition duration-300">ទីតំាង</a></li>
+                        <li><a href="#activities" class="text-gray-300 hover:text-primary-gold transition duration-300">សកម្មភាព</a></li>
+                        <li><a href="#about" class="text-gray-300 hover:text-primary-gold transition duration-300">អំពីយើង</a></li>
+                        <li><a href="#contact" class="text-gray-300 hover:text-primary-gold transition duration-300">ទំនាក់ទំនង</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-xl font-bold mb-6">ទំនាក់ទំនង</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary-gold mr-3 mt-1"></i>
+                            <span class="text-gray-300">ផ្លូវលេខ ១០៦, សង្កាត់ទួលគោក, ខណ្ឌដូនពេញ, ភ្នំពេញ</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-primary-gold mr-3"></i>
+                            <span class="text-gray-300">+855 23 123 4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-primary-gold mr-3"></i>
+                            <span class="text-gray-300">seangleangsim006@gmail.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock text-primary-gold mr-3"></i>
+                            <span class="text-gray-300">ចេញដំណើរ៨:០០AM - ៥:០០PM</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-xl font-bold mb-6">ព័ត៌មានថ្មីៗ</h4>
+                    <p class="text-gray-300 mb-4">ជាវឥឡូវនេះដើម្បីទទួលបានព័ត៌មានថ្មីៗ និងការផ្តល់ជូនពិសេស។</p>
+                    <form class="flex">
+                        <input type="email" placeholder="អ៊ីមែលរបស់អ្នក" class="flex-1 px-4 py-3 rounded-l-lg focus:outline-none text-gray-800">
+                        <button type="submit" class="bg-primary-gold text-white px-4 py-3 rounded-r-lg hover:bg-yellow-600 transition duration-300">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-6 text-center">
+                <p class="text-gray-300">© <span id="current-year-footer"></span> ស៊ាង លាងស៊ីម. រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+                <p class="text-primary-gold mt-2 font-medium">សូមស្វាគមន៍មកកាន់កម្ពុជា - ប្រទេសនៃភាពស្រស់ស្អាត វប្បធម៌ និងការរាក់ទាក់!</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Package Detail Modal -->
+    <div id="package-detail-modal" class="modal">
+        <div class="modal-content">
+            <div class="trip-detail-modal">
+                <div class="detail-header">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 id="modal-package-title" class="text-3xl font-bold mb-2">ប្រាសាទអង្គរវត្ត ៣ថ្ងៃ២យប់</h3>
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt mr-2"></i>
+                                <span id="modal-package-location">សៀមរាប, កម្ពុជា</span>
+                            </div>
+                        </div>
+                        <button id="close-modal" class="text-white text-2xl">&times;</button>
+                    </div>
+                    <div class="flex items-center mt-6">
+                        <div class="mr-8">
+                            <div class="text-2xl font-bold">$<span id="modal-package-price">299</span></div>
+                            <div class="text-sm">ក្នុងមួយនាក់</div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex">
+                                <div class="mr-6">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-clock mr-2"></i>
+                                        <span id="modal-package-duration">៣ថ្ងៃ ២យប់</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-user-friends mr-2"></i>
+                                        <span id="modal-package-people">មានសម្រាប់ ២-១០ នាក់</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2">
+                            <h4 class="text-xl font-bold text-primary-blue mb-4">ព័ត៌មានលម្អិតអំពីកញ្ចប់</h4>
+                            <div id="modal-package-description" class="text-gray-600 mb-6">
+                                <p class="mb-4">កញ្ចប់ទេសចរណ៍ប្រាសាទអង្គរវត្ត ៣ថ្ងៃ២យប់នេះផ្តល់នូវបទពិសោធន៍ដ៏ពិសេសក្នុងការស្វែងយល់ពីប្រវត្តិសាស្ត្រ និងស្ថាបត្យកម្មខ្មែរបុរាណ។</p>
+                                <p class="mb-4">កម្មវិធីនេះរួមមាន៖</p>
+                                <ul class="list-disc pl-5 mb-4">
+                                    <li>ទស្សនាប្រាសាទអង្គរវត្តនៅពេលថ្ងៃរះ</li>
+                                    <li>ទស្សនាប្រាសាទបាយ័ន និងតាព្រហ្ម</li>
+                                    <li>ទស្សនាប្រាសាទតាព្រហ្ម និងប្រាសាទភ្នំបាខែង</li>
+                                    <li>ទស្សនាប្រាសាទបន្ទាយស្រី និងប្រាសាទតាសោម</li>
+                                    <li>ទស្សនាសារមន្ទីរជាតិអង្គរ</li>
+                                </ul>
+                                <p>កញ្ចប់នេះរួមបញ្ចូលទាំងសណ្ឋាគារ ៥ផ្កាយ អាហារពេលព្រឹក ៣ថ្ងៃ អាហារថ្ងៃត្រង់ ៣ថ្ងៃ អាហារពេលល្ងាច ២យប់ ការដឹកជញ្ជូនតាមរថយន្តផ្លាស់កង់ មគ្គុទេសក៍ជំនាញ និងសំបុត្រចូលទស្សនាកន្លែងទេសចរណ៍ទាំងអស់។</p>
+                            </div>
+                            
+                            <div class="mb-8">
+                                <h4 class="text-xl font-bold text-primary-blue mb-4">កម្មវិធីធ្វើដំណើរ</h4>
+                                <div id="modal-package-itinerary" class="space-y-4">
+                                    <div class="border-l-4 border-primary-gold pl-4 py-2">
+                                        <h5 class="font-bold">ថ្ងៃទី ១</h5>
+                                        <p class="text-gray-600">ទៅដល់សៀមរាប, ទទួលទានអាហារថ្ងៃត្រង់, ទស្សនាប្រាសាទតាព្រហ្ម និងប្រាសាទភ្នំបាខែង</p>
+                                    </div>
+                                    <div class="border-l-4 border-primary-gold pl-4 py-2">
+                                        <h5 class="font-bold">ថ្ងៃទី ២</h5>
+                                        <p class="text-gray-600">ទស្សនាប្រាសាទអង្គរវត្តនៅពេលថ្ងៃរះ, ទស្សនាប្រាសាទបាយ័ន, ទស្សនាសារមន្ទីរជាតិអង្គរ</p>
+                                    </div>
+                                    <div class="border-l-4 border-primary-gold pl-4 py-2">
+                                        <h5 class="font-bold">ថ្ងៃទី ៣</h5>
+                                        <p class="text-gray-600">ទស្សនាប្រាសាទបន្ទាយស្រី និងប្រាសាទតាសោម, ទទួលទានអាហារថ្ងៃត្រង់, ត្រឡប់មកវិញ</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="bg-gray-50 p-6 rounded-lg sticky top-6">
+                                <h4 class="text-xl font-bold text-primary-blue mb-4">ការកក់ឥឡូវនេះ</h4>
+                                
+                                <div class="mb-6">
+                                    <div class="flex justify-between mb-2">
+                                        <span class="text-gray-600">តម្លៃកញ្ចប់</span>
+                                        <span class="font-bold">$<span id="booking-package-price">299</span></span>
+                                    </div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="text-gray-600">ចំនួនអ្នកធ្វើដំណើរ</span>
+                                        <div class="quantity-selector">
+                                            <button class="quantity-btn decrease">-</button>
+                                            <input type="text" class="quantity-input" value="1" id="booking-quantity">
+                                            <button class="quantity-btn increase">+</button>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="text-gray-600">កាលបរិច្ឆេទ</span>
+                                        <input type="date" class="border border-gray-300 rounded p-1">
+                                    </div>
+                                    <div class="border-t pt-4 mt-4">
+                                        <div class="flex justify-between font-bold text-lg">
+                                            <span>សរុប</span>
+                                            <span>$<span id="booking-total">299</span></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <button id="modal-add-to-cart" class="gradient-gold text-white font-bold py-3 px-6 rounded-lg w-full hover:shadow-lg transition duration-300 mb-3">
+                                    <i class="fas fa-cart-plus mr-2"></i>បន្ថែមទៅរទេះ
+                                </button>
+                                
+                                <button id="modal-book-now" class="bg-primary-blue text-white font-bold py-3 px-6 rounded-lg w-full hover:bg-blue-800 transition duration-300">
+                                    <i class="fas fa-calendar-check mr-2"></i>កក់ឥឡូវនេះ
+                                </button>
+                                
+                                <div class="mt-6 text-sm text-gray-600">
+                                    <div class="flex items-start mb-2">
+                                        <i class="fas fa-shield-alt text-primary-gold mr-2 mt-1"></i>
+                                        <span>ការធានាតម្លៃល្អបំផុត</span>
+                                    </div>
+                                    <div class="flex items-start mb-2">
+                                        <i class="fas fa-undo text-primary-gold mr-2 mt-1"></i>
+                                        <span>ការបដិសេធឥតគិតថ្លៃក្នុងរយៈពេល ២៤ម៉ោង</span>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <i class="fas fa-headset text-primary-gold mr-2 mt-1"></i>
+                                        <span>ការគាំទ្រ ២៤/៧</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Initialize Swiper
+        const swiper = new Swiper('.hero-slider', {
+            loop: true,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            autoplay: {
+                delay: 5000,
+            },
+        });
+
+        // Cart Data
+        let cart = [];
+        let cartTotal = 0;
+
+        // Package Data (for detail modal)
+        const packages = {
+            1: {
+                title: "ប្រាសាទអង្គរវត្ត ៣ថ្ងៃ២យប់",
+                location: "សៀមរាប, កម្ពុជា",
+                price: 299,
+                duration: "៣ថ្ងៃ ២យប់",
+                people: "មានសម្រាប់ ២-១០ នាក់",
+                description: `
+                    <p class="mb-4">កញ្ចប់ទេសចរណ៍ប្រាសាទអង្គរវត្ត ៣ថ្ងៃ២យប់នេះផ្តល់នូវបទពិសោធន៍ដ៏ពិសេសក្នុងការស្វែងយល់ពីប្រវត្តិសាស្ត្រ និងស្ថាបត្យកម្មខ្មែរបុរាណ។</p>
+                    <p class="mb-4">កម្មវិធីនេះរួមមាន៖</p>
+                    <ul class="list-disc pl-5 mb-4">
+                        <li>ទស្សនាប្រាសាទអង្គរវត្តនៅពេលថ្ងៃរះ</li>
+                        <li>ទស្សនាប្រាសាទបាយ័ន និងតាព្រហ្ម</li>
+                        <li>ទស្សនាប្រាសាទតាព្រហ្ម និងប្រាសាទភ្នំបាខែង</li>
+                        <li>ទស្សនាប្រាសាទបន្ទាយស្រី និងប្រាសាទតាសោម</li>
+                        <li>ទស្សនាសារមន្ទីរជាតិអង្គរ</li>
+                    </ul>
+                    <p>កញ្ចប់នេះរួមបញ្ចូលទាំងសណ្ឋាគារ ៥ផ្កាយ អាហារពេលព្រឹក ៣ថ្ងៃ អាហារថ្ងៃត្រង់ ៣ថ្ងៃ អាហារពេលល្ងាច ២យប់ ការដឹកជញ្ជូនតាមរថយន្តផ្លាស់កង់ មគ្គុទេសក៍ជំនាញ និងសំបុត្រចូលទស្សនាកន្លែងទេសចរណ៍ទាំងអស់។</p>
+                `,
+                itinerary: `
+                    <div class="border-l-4 border-primary-gold pl-4 py-2">
+                        <h5 class="font-bold">ថ្ងៃទី ១</h5>
+                        <p class="text-gray-600">ទៅដល់សៀមរាប, ទទួលទានអាហារថ្ងៃត្រង់, ទស្សនាប្រាសាទតាព្រហ្ម និងប្រាសាទភ្នំបាខែង</p>
+                    </div>
+                    <div class="border-l-4 border-primary-gold pl-4 py-2">
+                        <h5 class="font-bold">ថ្ងៃទី ២</h5>
+                        <p class="text-gray-600">ទស្សនាប្រាសាទអង្គរវត្តនៅពេលថ្ងៃរះ, ទស្សនាប្រាសាទបាយ័ន, ទស្សនាសារមន្ទីរជាតិអង្គរ</p>
+                    </div>
+                    <div class="border-l-4 border-primary-gold pl-4 py-2">
+                        <h5 class="font-bold">ថ្ងៃទី ៣</h5>
+                        <p class="text-gray-600">ទស្សនាប្រាសាទបន្ទាយស្រី និងប្រាសាទតាសោម, ទទួលទានអាហារថ្ងៃត្រង់, ត្រឡប់មកវិញ</p>
+                    </div>
+                `
+            },
+            2: {
+                title: "ទេសចរណ៍ភ្នំពេញ ២ថ្ងៃ១យប់",
+                location: "ភ្នំពេញ, កម្ពុជា",
+                price: 189,
+                duration: "២ថ្ងៃ ១យប់",
+                people: "មានសម្រាប់ ១-៨ នាក់",
+                description: `
+                    <p class="mb-4">កញ្ចប់ទេសចរណ៍ភ្នំពេញ ២ថ្ងៃ១យប់នេះផ្តល់នូវបទពិសោធន៍ពិសេសក្នុងការស្វែងយល់ពីប្រវត្តិសាស្ត្រ និងវប្បធម៌រស់រវើកនៃរដ្ឋធានីកម្ពុជា។</p>
+                    <p class="mb-4">កម្មវិធីនេះរួមមាន៖</p>
+                    <ul class="list-disc pl-5 mb-4">
+                        <li>ទស្សនាវាលពិឃាតទួលស្លែង</li>
+                        <li>ទស្សនាព្រះបរមរាជវាំង</li>
+                        <li>ទស្សនាសារមន្ទីរជាតិ</li>
+                        <li>ទស្សនាវត្តភ្នំ</li>
+                        <li>ទស្សនាផ្សារទំនើប និងទទួលទានអាហារខ្មែរបែបបុរាណ</li>
+                    </ul>
+                    <p>កញ្ចប់នេះរួមបញ្ចូលទាំងសណ្ឋាគារ ៤ផ្កាយ អាហារពេលព្រឹក ២ថ្ងៃ អាហារថ្ងៃត្រង់ ២ថ្ងៃ អាហារពេលល្ងាច ១យប់ ការដឹកជញ្ជូនតាមរថយន្តផ្លាស់កង់ មគ្គុទេសក៍ជំនាញ និងសំបុត្រចូលទស្សនាកន្លែងទេសចរណ៍ទាំងអស់។</p>
+                `,
+                itinerary: `
+                    <div class="border-l-4 border-primary-gold pl-4 py-2">
+                        <h5 class="font-bold">ថ្ងៃទី ១</h5>
+                        <p class="text-gray-600">ទៅដល់ភ្នំពេញ, ទទួលទានអាហារថ្ងៃត្រង់, ទស្សនាវាលពិឃាតទួលស្លែង, ទស្សនាសារមន្ទីរជាតិ</p>
+                    </div>
+                    <div class="border-l-4 border-primary-gold pl-4 py-2">
+                        <h5 class="font-bold">ថ្ងៃទី ២</h5>
+                        <p class="text-gray-600">ទស្សនាព្រះបរមរាជវាំង, ទស្សនាវត្តភ្នំ, ទទួលទានអាហារថ្ងៃត្រង់, ទស្សនាផ្សារទំនើប, ត្រឡប់មកវិញ</p>
+                    </div>
+                `
+            },
+            3: {
+                title: "សមុទ្រព្រះសីហនុ ៤ថ្ងៃ៣យប់",
+                location: "ព្រះសីហនុ, កម្ពុជា",
+                price: 449,
+                duration: "៤ថ្ងៃ ៣យប់",
+                people: "មានសម្រាប់ ២-៦ នាក់",
+                description: `
+                    <p class="mb-4">កញ្ចប់ទេសចរណ៍សមុទ្រព្រះសីហនុ ៤ថ្ងៃ៣យប់នេះផ្តល់នូវបទពិសោធន៍សម្រាកលំហែរកាយដ៏ពិសេសនៅលើឆ្នេរខ្សាច់សស្អាតៗនៃប្រទេសកម្ពុជា។</p>
+                    <p class="mb-4">កម្មវិធីនេះរួមមាន៖</p>
+                    <ul class="list-disc pl-5 mb-4">
+                        <li>សម្រាកលំហែនៅឆ្នេរខ្សាច់អូធាយ៍</li>
+                        <li>ទស្សនាកោះរ៉ុង និងកោះរុង</li>
+                        <li>ការហែលទឹក និងជ្រមុជទឹក</li>
+                        <li>ទទួលទានអាហារសមុទ្រស្រស់ៗ</li>
+                        <li>ទស្សនាការលេងអុកស្ទុង និងការលេងកីឡាទឹក</li>
+                    </ul>
+                    <p>កញ្ចប់នេះរួមបញ្ចូលទាំងសណ្ឋាគារនៅឆ្នេរសមុទ្រ ៤ផ្កាយ អាហារពេលព្រឹក ៤ថ្ងៃ អាហារថ្ងៃត្រង់ ៤ថ្ងៃ អាហារពេលល្ងាច ៣យប់ ការដឹកជញ្ជូនតាមរថយន្តផ្លាស់កង់ ការដឹកជញ្ជូនទៅកោះ មគ្គុទេសក៍ជំនាញ និងសំបុត្រចូលទស្សនាកន្លែងទេសចរណ៍ទាំងអស់។</p>
+                `,
+                itinerary: `
+                    <div class="border-l-4 border-primary-gold pl-4 py-2">
+                        <h5 class="font-bold">ថ្ងៃទី ១</h5>
+                        <p class="text-gray-600">ទៅដល់ព្រះសីហនុ, ទទួលទានអាហារថ្ងៃត្រង់, សម្រាកលំហែនៅឆ្នេរខ្សាច់អូធាយ៍</p>
+                    </div>
+                    <div class="border-l-4 border-primary-gold pl-4 py-2">
+                        <h5 class="font-bold">ថ្ងៃទី ២</h5>
+                        <p class="text-gray-600">ទស្សនាកោះរ៉ុង, ការហែលទឹក និងជ្រមុជទឹក, ទទួលទានអាហារសមុទ្រស្រស់ៗ</p>
+                    </div>
+                    <div class="border-l-4 border-primary-gold pl-4 py-2">
+                        <h5 class="font-bold">ថ្ងៃទី ៣</h5>
+                        <p class="text-gray-600">ទស្សនាកោះរុង, ការលេងកីឡាទឹក, ទទួលទានអាហារពេលល្ងាចនៅឆ្នេរសមុទ្រ</p>
+                    </div>
+                    <div class="border-l-4 border-primary-gold pl-4 py-2">
+                        <h5 class="font-bold">ថ្ងៃទី ៤</h5>
+                        <p class="text-gray-600">សម្រាកលំហែពេលព្រឹក, ទទួលទានអាហារថ្ងៃត្រង់, ត្រឡប់មកវិញ</p>
+                    </div>
+                `
+            },
+            
+        };
+
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Cart Toggle
+        document.getElementById('cart-toggle').addEventListener('click', function() {
+            document.getElementById('cart-sidebar').classList.add('open');
+            document.getElementById('cart-overlay').classList.add('open');
+        });
+
+        document.getElementById('cart-close').addEventListener('click', function() {
+            document.getElementById('cart-sidebar').classList.remove('open');
+            document.getElementById('cart-overlay').classList.remove('open');
+        });
+
+        document.getElementById('cart-overlay').addEventListener('click', function() {
+            document.getElementById('cart-sidebar').classList.remove('open');
+            this.classList.remove('open');
+        });
+
+        document.getElementById('continue-shopping').addEventListener('click', function() {
+            document.getElementById('cart-sidebar').classList.remove('open');
+            document.getElementById('cart-overlay').classList.remove('open');
+        });
+
+        // Package Filter
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-primary-blue', 'text-white');
+                    b.classList.add('bg-white', 'text-primary-blue');
+                });
+                
+                // Add active class to clicked button
+                this.classList.remove('bg-white', 'text-primary-blue');
+                this.classList.add('active', 'bg-primary-blue', 'text-white');
+                
+                const filter = this.textContent;
+                const packageCards = document.querySelectorAll('.package-card');
+                
+                if (filter === 'ទាំងអស់') {
+                    packageCards.forEach(card => {
+                        card.style.display = 'block';
+                    });
+                } else {
+                    packageCards.forEach(card => {
+                        const category = card.getAttribute('data-package-category');
+                        const filterMap = {
+                            'សៀមរាប': 'siemreap',
+                            'ភ្នំពេញ': 'phnompenh',
+                            'ព្រះសីហនុ': 'sihanoukville',
+                            'កំពត/កែប': 'kampot',
+                            'កញ្ចប់ពិសេស': 'special'
+                        };
+                        
+                        if (filterMap[filter] && category === filterMap[filter]) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                }
+            });
+        });
+
+        // View Package Detail
+        document.querySelectorAll('.view-detail-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const packageId = this.getAttribute('data-package-id');
+                const packageData = packages[packageId];
+                
+                if (packageData) {
+                    // Set modal content
+                    document.getElementById('modal-package-title').textContent = packageData.title;
+                    document.getElementById('modal-package-location').textContent = packageData.location;
+                    document.getElementById('modal-package-price').textContent = packageData.price;
+                    document.getElementById('booking-package-price').textContent = packageData.price;
+                    document.getElementById('modal-package-duration').textContent = packageData.duration;
+                    document.getElementById('modal-package-people').textContent = packageData.people;
+                    document.getElementById('modal-package-description').innerHTML = packageData.description;
+                    document.getElementById('modal-package-itinerary').innerHTML = packageData.itinerary;
+                    
+                    // Set booking data attributes
+                    const modalAddToCartBtn = document.getElementById('modal-add-to-cart');
+                    const modalBookNowBtn = document.getElementById('modal-book-now');
+                    
+                    modalAddToCartBtn.setAttribute('data-package-id', packageId);
+                    modalAddToCartBtn.setAttribute('data-package-name', packageData.title);
+                    modalAddToCartBtn.setAttribute('data-package-price', packageData.price);
+                    
+                    modalBookNowBtn.setAttribute('data-package-id', packageId);
+                    modalBookNowBtn.setAttribute('data-package-name', packageData.title);
+                    modalBookNowBtn.setAttribute('data-package-price', packageData.price);
+                    
+                    // Reset quantity and total
+                    document.getElementById('booking-quantity').value = 1;
+                    document.getElementById('booking-total').textContent = packageData.price;
+                    
+                    // Show modal
+                    document.getElementById('package-detail-modal').style.display = 'flex';
+                }
+            });
+        });
+
+        // Close Modal
+        document.getElementById('close-modal').addEventListener('click', function() {
+            document.getElementById('package-detail-modal').style.display = 'none';
+        });
+
+        // Click outside modal to close
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('package-detail-modal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Quantity Selector in Modal
+        document.querySelector('.quantity-selector .decrease').addEventListener('click', function() {
+            const input = document.getElementById('booking-quantity');
+            let value = parseInt(input.value);
+            if (value > 1) {
+                input.value = value - 1;
+                updateBookingTotal();
+            }
+        });
+
+        document.querySelector('.quantity-selector .increase').addEventListener('click', function() {
+            const input = document.getElementById('booking-quantity');
+            let value = parseInt(input.value);
+            if (value < 10) {
+                input.value = value + 1;
+                updateBookingTotal();
+            }
+        });
+
+        document.getElementById('booking-quantity').addEventListener('change', function() {
+            let value = parseInt(this.value);
+            if (isNaN(value) || value < 1) {
+                this.value = 1;
+            } else if (value > 10) {
+                this.value = 10;
+            }
+            updateBookingTotal();
+        });
+
+        function updateBookingTotal() {
+            const quantity = parseInt(document.getElementById('booking-quantity').value);
+            const price = parseInt(document.getElementById('booking-package-price').textContent);
+            const total = quantity * price;
+            document.getElementById('booking-total').textContent = total;
+        }
+
+        // Add to Cart from Package Cards
+        document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const packageId = this.getAttribute('data-package-id');
+                const packageName = this.getAttribute('data-package-name');
+                const packagePrice = parseFloat(this.getAttribute('data-package-price'));
+                
+                addToCart(packageId, packageName, packagePrice);
+                
+                // Show confirmation
+                showNotification(`"${packageName}" ត្រូវបានបន្ថែមទៅរទេះទិញទំនិញ`);
+            });
+        });
+
+        // Add to Cart from Modal
+        document.getElementById('modal-add-to-cart').addEventListener('click', function() {
+            const packageId = this.getAttribute('data-package-id');
+            const packageName = this.getAttribute('data-package-name');
+            const packagePrice = parseFloat(this.getAttribute('data-package-price'));
+            const quantity = parseInt(document.getElementById('booking-quantity').value);
+            
+            for (let i = 0; i < quantity; i++) {
+                addToCart(packageId, packageName, packagePrice);
+            }
+            
+            // Show confirmation
+            showNotification(`"${packageName}" (${quantity}) ត្រូវបានបន្ថែមទៅរទេះទិញទំនិញ`);
+            
+            // Close modal
+            document.getElementById('package-detail-modal').style.display = 'none';
+        });
+
+        // Book Now from Modal
+        document.getElementById('modal-book-now').addEventListener('click', function() {
+            const packageId = this.getAttribute('data-package-id');
+            const packageName = this.getAttribute('data-package-name');
+            const packagePrice = parseFloat(this.getAttribute('data-package-price'));
+            const quantity = parseInt(document.getElementById('booking-quantity').value);
+            
+            // Add to cart
+            for (let i = 0; i < quantity; i++) {
+                addToCart(packageId, packageName, packagePrice);
+            }
+            
+            // Close modal
+            document.getElementById('package-detail-modal').style.display = 'none';
+            
+            // Open cart
+            document.getElementById('cart-sidebar').classList.add('open');
+            document.getElementById('cart-overlay').classList.add('open');
+            
+            // Show notification
+            showNotification(`"${packageName}" (${quantity}) ត្រូវបានបន្ថែមទៅរទេះទិញទំនិញ`);
+        });
+
+        // Add to Cart Function
+        function addToCart(id, name, price) {
+            // Check if item already exists in cart
+            const existingItemIndex = cart.findIndex(item => item.id === id);
+            
+            if (existingItemIndex !== -1) {
+                // Update quantity
+                cart[existingItemIndex].quantity += 1;
+            } else {
+                // Add new item
+                cart.push({
+                    id: id,
+                    name: name,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            
+            // Update cart total
+            cartTotal += price;
+            
+            // Update cart UI
+            updateCartUI();
+        }
+
+        // Update Cart UI
+        function updateCartUI() {
+            // Update cart count
+            const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cart-count').textContent = cartCount;
+            
+            // Update cart items
+            const cartItemsContainer = document.getElementById('cart-items');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="text-center py-10 text-gray-500">
+                        <i class="fas fa-shopping-cart text-4xl mb-4"></i>
+                        <p>រទេះទទេ</p>
+                        <p class="text-sm">សូមបន្ថែមកញ្ចប់ទេសចរណ៍ពីទំព័រដើម</p>
+                    </div>
+                `;
+            } else {
+                let cartItemsHTML = '';
+                
+                cart.forEach((item, index) => {
+                    cartItemsHTML += `
+                        <div class="cart-item">
+                            <div class="flex justify-between items-start mb-2">
+                                <div>
+                                    <h5 class="font-bold text-primary-blue">${item.name}</h5>
+                                    <p class="text-sm text-gray-500">$${item.price} / នាក់</p>
+                                </div>
+                                <button class="remove-from-cart text-red-500" data-index="${index}">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="quantity-selector">
+                                    <button class="quantity-btn decrease-item" data-index="${index}">-</button>
+                                    <input type="text" class="quantity-input item-quantity" value="${item.quantity}" data-index="${index}" readonly>
+                                    <button class="quantity-btn increase-item" data-index="${index}">+</button>
+                                </div>
+                                <span class="font-bold">$${item.price * item.quantity}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                cartItemsContainer.innerHTML = cartItemsHTML;
+                
+                // Add event listeners to cart item buttons
+                document.querySelectorAll('.remove-from-cart').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        removeFromCart(index);
+                    });
+                });
+                
+                document.querySelectorAll('.decrease-item').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        decreaseCartItem(index);
+                    });
+                });
+                
+                document.querySelectorAll('.increase-item').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        increaseCartItem(index);
+                    });
+                });
+            }
+            
+            // Update cart total
+            document.getElementById('cart-total').textContent = `$${cartTotal.toFixed(2)}`;
+        }
+
+        // Remove from Cart
+        function removeFromCart(index) {
+            if (index >= 0 && index < cart.length) {
+                const item = cart[index];
+                cartTotal -= item.price * item.quantity;
+                cart.splice(index, 1);
+                updateCartUI();
+                showNotification('ទំនិញត្រូវបានដកចេញពីរទេះទិញទំនិញ');
+            }
+        }
+
+        // Decrease Cart Item Quantity
+        function decreaseCartItem(index) {
+            if (index >= 0 && index < cart.length && cart[index].quantity > 1) {
+                cart[index].quantity -= 1;
+                cartTotal -= cart[index].price;
+                updateCartUI();
+            }
+        }
+
+        // Increase Cart Item Quantity
+        function increaseCartItem(index) {
+            if (index >= 0 && index < cart.length) {
+                cart[index].quantity += 1;
+                cartTotal += cart[index].price;
+                updateCartUI();
+            }
+        }
+
+        // Checkout Button
+        document.getElementById('checkout-btn').addEventListener('click', function() {
+            if (cart.length === 0) {
+                alert('សូមបន្ថែមទំនិញទៅក្នុងរទេះទិញទំនិញមុនពេលទូទាត់');
+                return;
+            }
+            
+            alert(`អ្នកកំពុងបន្តទៅការទូទាត់។ សរុប: $${cartTotal.toFixed(2)}`);
+            // In a real application, this would redirect to a checkout page
+        });
+
+        // Show Notification
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-primary-green text-white px-6 py-3 rounded-lg shadow-lg z-50 animate__animated animate__fadeInDown';
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle mr-3"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            // Add to body
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.classList.add('animate__fadeOutUp');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 500);
+            }, 3000);
+        }
+
+        // Destination Detail Buttons
+        document.querySelectorAll('.destination-detail-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const destinationId = this.getAttribute('data-destination-id');
+                const destinations = {
+                    1: "សៀមរាប - ទីកន្លែងដ៏ពេញនិយមបំផុតនៅកម្ពុជា ដែលល្បីខាងប្រាសាទអង្គរវត្ត ដែលជាស្ថាបត្យកម្មខ្មែរបុរាណដ៏អស្ចារ្យ។",
+                    2: "ភ្នំពេញ - រដ្ឋធានីប្រវត្តិសាស្ត្រ និងជីវិតរាត្រីក្លៀវក្លា។",
+                    3: "ព្រះសីហនុ - ឆ្នេរខ្សាច់សស្អាតៗ និងកោះតូចៗដ៏ស្រស់ស្អាត។",
+                    4: "កំពត និង កែប - ទីសម្រាកលំហែដ៏ស្ងប់ស្ងាត់ និងម្រេចពណ៌សល្បីឈ្មោះ។"
+                };
+                
+                alert(destinations[destinationId] || "ព័ត៌មានលម្អិតនឹងត្រូវបានបង្ហាញនៅពេលខាងមុខ។");
+            });
+        });
+
+        // Set Current Year in Footer
+        document.getElementById('current-year-footer').textContent = new Date().getFullYear();
+
+        // Form Submission
+        document.getElementById('search-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('ការស្វែងរកត្រូវបានដំណើរការ។ លទ្ធផលនឹងត្រូវបានបង្ហាញនៅពេលខាងមុខ។');
+        });
+
+        // User Menu
+        document.getElementById('user-menu').addEventListener('click', function() {
+            alert('ទំព័រគណនីនឹងត្រូវបានបង្ហាញនៅពេលខាងមុខ។');
+        });
+
+        // Newsletter Form
+        document.querySelector('footer form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            if (email) {
+                alert(`អរគុណសម្រាប់ការជាវ! យើងនឹងផ្ញើព័ត៌មានថ្មីៗទៅកាន់ ${email}`);
+                this.reset();
+            }
+        });
+
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
